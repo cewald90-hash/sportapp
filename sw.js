@@ -1,5 +1,5 @@
 // Hält die App für den Start ohne Internet bereit. Eine neue Version wartet, bis sie in der App bestätigt oder die App ganz geschlossen wird.
-const V = 'ab8812a1', CACHE = 'sportapp-' + V, HOME = new URL('./', self.location).href;
+const V = 'c771d434', CACHE = 'sportapp-' + V, HOME = new URL('./', self.location).href;
 self.addEventListener('install', (e) => e.waitUntil((async () => {
   const r = await fetch(HOME, { cache: 'reload' });
   if (!r.ok || !(await r.clone().text()).includes(`content="${V}"`)) throw new Error('Seite passt noch nicht zur Version');
